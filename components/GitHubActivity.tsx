@@ -34,17 +34,17 @@ export async function GitHubActivity() {
         <Reveal><div className="h-full rounded-3xl border hair bg-surface p-7 sm:p-9">
           <p className="eyebrow">@rishiraj-chaudhary</p>
           <p className="display mt-4 text-7xl">{d.count}</p><p className="text-muted">public repositories</p>
-          <p className="eyebrow mb-3 mt-10">Language mix · featured projects</p>
+          <p className="eyebrow mb-3 mt-10">Language mix across the featured projects</p>
           <div className="flex h-2 overflow-hidden rounded-full bg-line" role="img" aria-label={langs.map(([k, v]) => `${k} ${Math.round((v / total) * 100)}%`).join(", ")}>
             {langs.map(([k, v], i) => <div key={k} style={{ width: `${(v / total) * 100}%`, background: shades[i] }} />)}
           </div>
           <ul className="mt-4 space-y-1.5 text-sm">{langs.map(([k, v], i) => <li key={k} className="flex items-center gap-2"><i className="size-2 rounded-full" style={{ background: shades[i] }} /><span>{k}</span><span className="ml-auto font-mono text-xs text-muted">{Math.round((v / total) * 100)}%</span></li>)}</ul>
-          <p className="eyebrow mt-6">By bytes of source, VEIL + ZENOVA + TRIX. TRIX&rsquo;s HTML is its generated report.</p>
+          <p className="eyebrow mt-6">By bytes of source across VEIL, ZENOVA and TRIX. TRIX&rsquo;s HTML is its generated report</p>
         </div></Reveal>
         <Reveal delay={0.08}><div className="h-full rounded-3xl border hair p-7 sm:p-9">
           <p className="eyebrow mb-4">{d.live ? "Recently active" : "Featured repositories"}</p>
           <ul className="divide-y divide-line">
-            {(d.live ? d.repos.map((r) => ({ name: r.name, desc: r.description, url: r.html_url, meta: `${r.language ?? "—"} · ${new Date(r.pushed_at).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}` }))
+            {(d.live ? d.repos.map((r) => ({ name: r.name, desc: r.description, url: r.html_url, meta: `${r.language ?? "—"}, ${new Date(r.pushed_at).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}` }))
               : projects.map((p) => ({ name: p.name, desc: p.oneLiner, url: p.github, meta: p.year }))).map((r) => (
               <li key={r.name}><a href={r.url} target="_blank" rel="noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-4 py-4">
                 <div><p className="font-medium group-hover:text-accent">{r.name}</p>{r.desc && r.desc !== "None" && <p className="line-clamp-1 text-sm text-muted">{r.desc}</p>}</div>

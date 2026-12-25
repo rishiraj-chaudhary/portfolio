@@ -4,7 +4,7 @@
 export const profile = {
   name: "Rishiraj",
   fullName: "Rishiraj Chaudhary",
-  role: "Software engineer · agentic AI & backend",
+  role: "Software engineer, agentic AI & backend",
   email: "rishiraj17@gmail.com",
   github: "https://github.com/rishiraj-chaudhary",
   linkedin: "https://www.linkedin.com/in/rishiraj-chaudhary-7180551a6",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
 ];
 
 export const experience = {
-  org: "Sprinklr", team: "IntuitionX AskAI+", role: "Product Engineering Intern · Agentic AI Evaluation",
+  org: "Sprinklr", team: "IntuitionX AskAI+", role: "Product Engineering Intern, Agentic AI Evaluation",
   period: "Jun – Jul 2026", dates: "1 Jun – 24 Jul 2026",
   summary: "Built the automated evaluation system for the Ads Causality Copilot, a LangGraph multi-agent system that explains why advertising metrics change.",
   points: [
@@ -198,7 +198,7 @@ export const education = [
 ];
 
 export const achievements = [
-  { title: "First place, Fintestico Hackathon", meta: "NSUT · Sept 2025", body: "Among 5,000+ registered teams." },
+  { title: "First place, Fintestico Hackathon", meta: "NSUT, Sept 2025", body: "Among 5,000+ registered teams." },
   { title: "JEE Main 2023", meta: "Dec 2022", body: "CRL 2975, 99.75 percentile." },
   { title: "Advanced DSA certification", meta: "Jan 2024", body: "" },
   { title: "Full-stack web development certification", meta: "Jan 2025", body: "" },

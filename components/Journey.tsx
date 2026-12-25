@@ -31,8 +31,8 @@ export function Journey() {
           </ul>
           <div className="mx-6 mt-4 grid gap-6 border-t hair pt-8 sm:mx-10 md:grid-cols-[1fr_auto] md:items-end" aria-live="polite">
             <div key={i} className="max-w-2xl animate-[pop_.4s_ease]">
-              <p className="eyebrow">{s.tag} · {s.year}</p>
-              <h3 className="punch mt-2 text-3xl sm:text-4xl">{s.title}</h3>
+              <h3 className="punch text-3xl sm:text-4xl">{s.title}</h3>
+              <p className="eyebrow mt-2">{s.year}, {s.tag}</p>
               <p className="mt-3 text-lg text-text/75">{s.body}</p>
             </div>
             <div className="flex gap-2">

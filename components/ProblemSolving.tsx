@@ -10,7 +10,7 @@ export function ProblemSolving() {
       <SectionHead title="Algorithms, daily" />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <Reveal><div className="h-full rounded-3xl border hair bg-surface p-7 sm:p-9">
-          <p className="eyebrow">LeetCode · @rishiraj617</p>
+          <p className="eyebrow">LeetCode, @rishiraj617</p>
           <p className="display mt-4 text-[5.5rem] leading-none sm:text-8xl">{lc.total.toLocaleString()}</p>
           <p className="mt-2 text-muted">problems solved since {lc.since}</p>
           <div className="mt-8 flex h-2 overflow-hidden rounded-full bg-line" role="img" aria-label={`Easy ${lc.easy}, medium ${lc.medium}, hard ${lc.hard}`}>
@@ -23,7 +23,7 @@ export function ProblemSolving() {
             <div><dt className="text-muted">Active days</dt><dd className="display text-2xl">{lc.activeDays}</dd></div>
           </dl>
           <a href={profile.leetcode} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm text-muted hover:text-accent">View profile <ArrowUpRight size={14} /></a>
-          <p className="eyebrow mt-4">Snapshot {lc.asOf} · no contest rating on this account</p>
+          <p className="eyebrow mt-4">Snapshot {lc.asOf}, no contest rating on this account</p>
         </div></Reveal>
         <Reveal delay={0.08}><div className="h-full rounded-3xl border hair p-7 sm:p-9">
           <p className="eyebrow mb-6">Problems solved by topic</p>

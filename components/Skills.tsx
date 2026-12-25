@@ -27,14 +27,14 @@ export function Skills() {
           <div className="flex flex-wrap gap-2.5">
             {group.items.map((i) => (
               <button key={i.name} onMouseEnter={() => setPick(i.name)} onFocus={() => setPick(i.name)} onClick={() => setPick(i.name)}
-                className={`rounded-full border px-4 py-2 text-sm transition-all ${item.name === i.name ? "border-accent bg-accent text-bg" : "hair text-text/80 hover:border-accent/60"}`}>{i.name}</button>
+                className={`rounded-full border px-4 py-2 text-sm transition-colors ${item.name === i.name ? "border-accent bg-accent text-bg" : "hair text-text/80 hover:border-accent/60"}`}>{i.name}</button>
             ))}
           </div>
           <div className="mt-8 min-h-36 border-t hair pt-6" aria-live="polite">
             <AnimatePresence mode="wait">
               <motion.div key={item.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
                 <p className="eyebrow mb-2">Where I used it</p>
-                <p className="display text-2xl sm:text-3xl"><span className="text-accent">{item.name}</span> <span className="text-text/70">· {item.proof}</span></p>
+                <p className="display text-2xl sm:text-3xl"><span className="text-accent">{item.name}</span> <span className="text-text/70">{item.proof}</span></p>
               </motion.div>
             </AnimatePresence>
           </div>

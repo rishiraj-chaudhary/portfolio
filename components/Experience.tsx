@@ -19,14 +19,14 @@ export function Experience() {
         <Reveal><div className="h-full rounded-3xl border hair p-7 sm:p-9">
           <p className="eyebrow mb-6">Education</p>
           <ol className="space-y-6">{education.map((e) => (
-            <li key={e.school} className="grid grid-cols-[1fr_auto] gap-x-4"><div><p className="font-medium">{e.school}</p><p className="text-sm text-muted">{e.course} · {e.period}</p></div><p className="display text-2xl text-accent">{e.score}</p></li>))}</ol>
+            <li key={e.school} className="grid grid-cols-[1fr_auto] gap-x-4"><div><p className="font-medium">{e.school}</p><p className="text-sm text-muted">{e.course}, {e.period}</p></div><p className="display text-2xl text-accent">{e.score}</p></li>))}</ol>
           <p className="eyebrow mb-3 mt-8">Relevant coursework</p>
           <div className="flex flex-wrap gap-2">{coursework.map((c) => <span key={c} className="rounded-full border hair px-3 py-1 text-xs text-muted">{c}</span>)}</div>
         </div></Reveal>
         <Reveal delay={0.08}><div className="h-full rounded-3xl border hair p-7 sm:p-9">
           <p className="eyebrow mb-6">Achievements</p>
           <ul className="space-y-5">{achievements.map((a) => (
-            <li key={a.title}><p className="font-medium">{a.title}</p><p className="text-sm text-muted">{a.meta}{a.body && ` · ${a.body}`}</p></li>))}</ul>
+            <li key={a.title}><p className="font-medium">{a.title}</p><p className="text-sm text-muted">{a.meta}{a.body && `. ${a.body}`}</p></li>))}</ul>
         </div></Reveal>
       </div>
     </section>

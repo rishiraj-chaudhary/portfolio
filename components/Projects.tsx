@@ -11,8 +11,8 @@ function Preview({ p }: { p: Project }) {
   const rows = p.slug === "veil" ? ["claim", "embed", "match", "judge", "score"] : p.slug === "zenova" ? ["mood", "crisis?", "recommend", "resolve", "reflect"] : ["claim", "mutate", "probe", "fuse", "flag"];
   if (p.figure) return (
     <div className="relative h-56 overflow-hidden bg-white">
-      <Image src={p.figure.src} alt="" fill sizes="(min-width:1024px) 360px, 90vw" className="object-cover object-left transition-transform duration-500 ease-[cubic-bezier(.23,1,.32,1)] group-hover:scale-105" />
-      <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 font-mono text-xs text-white">real pilot output</span>
+      <Image src={p.figure.src} alt="" fill sizes="(min-width:1024px) 360px, 90vw" className="object-cover object-left" />
+      <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white">Real pilot output</span>
     </div>
   );
   return (
@@ -20,7 +20,7 @@ function Preview({ p }: { p: Project }) {
       <div className="flex items-center justify-between font-mono text-xs text-muted"><span>{p.slug}/pipeline</span><span className="size-1.5 rounded-full bg-accent" /></div>
       <ol className="space-y-2 font-mono text-xs">
         {rows.map((r, i) => (
-          <li key={r} className="flex items-center gap-3 transition-all duration-500 group-hover:translate-x-2" style={{ transitionDelay: `${i * 50}ms` }}>
+          <li key={r} className="flex items-center gap-3 transition-transform duration-300 group-hover:translate-x-2" style={{ transitionDelay: `${i * 50}ms` }}>
             <span className="w-5 text-muted">{String(i + 1).padStart(2, "0")}</span>
             <span className="h-px flex-1 bg-line group-hover:bg-accent/50" /><span className="text-text/80">{r}</span>
           </li>
@@ -36,7 +36,7 @@ function CaseStudy({ p, onClose, dlg }: { p: Project; onClose: () => void; dlg: 
     <dialog ref={dlg} onClose={onClose} onClick={(e) => e.target === dlg.current && dlg.current?.close()} aria-labelledby="cs-title"
       className="case m-auto max-h-[92vh] w-[min(56rem,94vw)] overflow-y-auto overscroll-contain rounded-3xl border hair bg-surface p-0 text-text">
       <div className="sticky top-0 z-10 flex items-center justify-between border-b hair bg-surface/95 px-6 py-4 backdrop-blur">
-        <span className="eyebrow">Case study · {p.tag}</span>
+        <span className="eyebrow">Case study: {p.tag}</span>
         <button onClick={() => dlg.current?.close()} aria-label="Close case study" className="grid size-9 place-items-center rounded-full border hair hover:border-accent hover:text-accent"><X size={16} /></button>
       </div>
       <div className="space-y-12 p-6 sm:p-10">
@@ -58,15 +58,15 @@ function CaseStudy({ p, onClose, dlg }: { p: Project; onClose: () => void; dlg: 
           </figure>
         )}
         {([["Problem", p.problem], ["What it does", p.what], ["My contribution", p.contribution]] as const).map(([h, b]) => (
-          <section key={h} className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">{h}</h4><p className="leading-relaxed text-text/85">{b}</p></section>
+          <section key={h} className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="pt-1 text-sm font-medium">{h}</h4><p className="leading-relaxed text-text/85">{b}</p></section>
         ))}
-        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">Architecture</h4>
+        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="pt-1 text-sm font-medium">Architecture</h4>
           <ul className="space-y-2 text-text/85">{p.architecture.map((a) => <li key={a} className="flex gap-3"><span className="mt-2.5 h-px w-4 shrink-0 bg-accent" />{a}</li>)}</ul></section>
-        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">Engineering decisions</h4>
+        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="pt-1 text-sm font-medium">Engineering decisions</h4>
           <div className="space-y-6">{p.decisions.map((d) => <div key={d.title}><h5 className="display text-2xl">{d.title}</h5><p className="mt-1 leading-relaxed text-text/75">{d.body}</p></div>)}</div></section>
-        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">Stack</h4>
+        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="pt-1 text-sm font-medium">Stack</h4>
           <div className="flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className="rounded-full border hair px-3 py-1 font-mono text-xs text-text/80">{s}</span>)}</div></section>
-        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">Known limits</h4>
+        <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="pt-1 text-sm font-medium">Known limits</h4>
           <ul className="space-y-2 text-text/70">{p.limits.map((l) => <li key={l} className="flex gap-3"><span className="mt-2.5 h-px w-4 shrink-0 bg-muted" />{l}</li>)}</ul></section>
       </div>
     </dialog>
@@ -88,7 +88,7 @@ export function Projects() {
               <Preview p={p} />
               <div className="flex flex-1 flex-col gap-4 p-6">
                 <h3 className="punch text-4xl">{p.name}</h3>
-                <p className="eyebrow -mt-2">{p.tag} · {p.year}</p>
+                <p className="eyebrow -mt-2">{p.tag}, {p.year}</p>
                 <p className="text-sm leading-relaxed text-text/75">{p.oneLiner}</p>
                 <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">{p.stack.slice(0, 4).map((s) => <li key={s} className="rounded-full border hair px-2.5 py-0.5 font-mono text-[0.68rem] text-muted">{s}</li>)}</ul>
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">

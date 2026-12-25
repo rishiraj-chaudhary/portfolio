@@ -10,6 +10,7 @@
   --accent: #e9a23b;
   --rgb-text: 236, 232, 222;
   --rgb-accent: 233, 162, 59;
+  --scrim: rgba(5, 5, 4, 0.78);
 }
 [data-theme="light"] {
   --bg: #f4f0e6; --surface: #fbf8f0; --surface-2: #ece7da; --line: rgba(21, 19, 15, 0.13);
@@ -30,7 +31,7 @@
   --font-punch: var(--font-punch);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--bg); }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--bg); }
 body { background: var(--bg); color: var(--text); font-family: var(--font-geist-sans), system-ui, sans-serif; }
 ::selection { background: var(--accent); color: var(--bg); }
 body { transition: background-color .35s, color .35s; }
@@ -59,17 +60,15 @@ button:not(:disabled):active { transform: scale(.97); }
 @keyframes load { to { transform: translateX(0); } }
 @keyframes loader-out { to { transform: translateY(-100%); visibility: hidden; } }
 
-.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
-dialog.case::backdrop { background: rgba(5,5,4,.78); backdrop-filter: blur(6px); }
+dialog.case::backdrop { background: var(--scrim); }
 dialog.case[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
 @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.985); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .loader { display: none; }
-  .marquee, dialog.case[open] { animation: none; }
+  dialog.case[open] { animation: none; }
   * { transition-duration: .01ms !important; }
 }
 

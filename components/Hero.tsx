@@ -32,7 +32,7 @@ export function Hero() {
             </div>
           ))}
         </motion.dl>
-        <p className="eyebrow mt-6">Move your cursor: the background is a claim graph.</p>
+        <p className="eyebrow mt-6">Move your cursor: the background is a claim graph</p>
       </div>
     </section>
   );

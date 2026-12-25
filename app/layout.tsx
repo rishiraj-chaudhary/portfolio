@@ -8,7 +8,7 @@ const punch = Bricolage_Grotesque({ variable: "--font-punch", subsets: ["latin"]
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
-const title = `${profile.fullName} · Software engineer, agentic AI & backend`;
+const title = `${profile.fullName}: Software engineer, agentic AI & backend`;
 const description =
   "Software engineer at NSUT building agent pipelines and the evaluation systems that keep them honest. Sprinklr intern; creator of VEIL, ZENOVA and TRIX.";
 
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable} ${punch.variable} antialiased`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}` }} /></head>
-      <body className="grain min-h-screen overflow-x-hidden">
+      <body className="grain min-h-screen overflow-x-clip">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="loader" aria-hidden="true">
           <div className="text-center"><div className="display mb-5 text-3xl italic">Rishiraj</div><div className="bar"><i /></div></div>

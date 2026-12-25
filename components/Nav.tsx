@@ -25,7 +25,7 @@ export function Nav() {
         <ThemeToggle />
       </header>
       <nav aria-label="Primary" className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3">
-        <ul className="flex items-center gap-0.5 rounded-full border hair bg-bg/75 p-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
+        <ul className="flex items-center gap-0.5 rounded-full border hair bg-bg/75 p-1.5 backdrop-blur-xl">
           {links.map(([id, label]) => (
             <li key={id}><a href={`#${id}`} aria-current={cur === id ? "true" : undefined}
               className={`block rounded-full px-3 py-2 text-[0.8rem] transition-colors sm:px-4 sm:text-sm ${cur === id ? "bg-surface2 text-text" : "text-muted hover:text-text"}`}>{label}</a></li>
