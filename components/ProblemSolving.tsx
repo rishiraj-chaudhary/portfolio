@@ -7,7 +7,7 @@ export function ProblemSolving() {
   const seg = [["Easy", lc.easy, "var(--muted)"], ["Medium", lc.medium, "var(--accent)"], ["Hard", lc.hard, "var(--text)"]] as const;
   return (
     <section id="problem-solving" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead title="Problem solving" />
+      <SectionHead title="Algorithms, daily" />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <Reveal><div className="h-full rounded-3xl border hair bg-surface p-7 sm:p-9">
           <p className="eyebrow">LeetCode · @rishiraj617</p>

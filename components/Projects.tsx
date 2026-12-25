@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
 import { projects, type Project } from "@/content/data";
 import { Reveal, SectionHead } from "./Reveal";
@@ -8,6 +9,12 @@ import { GithubIcon } from "./Icons";
 function Preview({ p }: { p: Project }) {
   // Abstract per-project preview drawn from the real architecture, not a fake screenshot.
   const rows = p.slug === "veil" ? ["claim", "embed", "match", "judge", "score"] : p.slug === "zenova" ? ["mood", "crisis?", "recommend", "resolve", "reflect"] : ["claim", "mutate", "probe", "fuse", "flag"];
+  if (p.figure) return (
+    <div className="relative h-56 overflow-hidden bg-white">
+      <Image src={p.figure.src} alt="" fill sizes="(min-width:1024px) 360px, 90vw" className="object-cover object-left transition-transform duration-500 ease-[cubic-bezier(.23,1,.32,1)] group-hover:scale-105" />
+      <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 font-mono text-xs text-white">real pilot output</span>
+    </div>
+  );
   return (
     <div className="relative flex h-full min-h-56 flex-col justify-between overflow-hidden bg-surface2 p-6" aria-hidden="true">
       <div className="flex items-center justify-between font-mono text-xs text-muted"><span>{p.slug}/pipeline</span><span className="size-1.5 rounded-full bg-accent" /></div>
@@ -41,9 +48,15 @@ function CaseStudy({ p, onClose, dlg }: { p: Project; onClose: () => void; dlg: 
             {p.live ? <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-bg">Live demo <ArrowUpRight size={15} /></a> : p.status ? <span className="eyebrow self-center">{p.status}</span> : null}
           </div>
         </header>
-        <dl className="grid gap-px overflow-hidden rounded-2xl border hair bg-line sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border hair bg-line sm:grid-cols-4">
           {p.numbers.map((n) => <div key={n.label} className="bg-surface p-5"><dd className="display text-4xl">{n.value}</dd><dt className="eyebrow mt-1">{n.label}</dt></div>)}
         </dl>
+        {p.figure && (
+          <figure>
+            <Image src={p.figure.src} alt={p.figure.alt} width={p.figure.width} height={p.figure.height} sizes="(min-width:896px) 800px, 94vw" className="w-full rounded-2xl border hair bg-white" />
+            <figcaption className="eyebrow mt-3">{p.figure.caption}</figcaption>
+          </figure>
+        )}
         {([["Problem", p.problem], ["What it does", p.what], ["My contribution", p.contribution]] as const).map(([h, b]) => (
           <section key={h} className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">{h}</h4><p className="leading-relaxed text-text/85">{b}</p></section>
         ))}

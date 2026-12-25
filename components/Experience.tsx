@@ -4,7 +4,7 @@ import { Reveal, SectionHead } from "./Reveal";
 export function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead title="Experience & education" />
+      <SectionHead title="Experience and education" />
       <Reveal>
         <article className="rounded-3xl border hair bg-surface p-7 sm:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="eyebrow">{x.dates}</p><p className="eyebrow">{x.team}</p></div>

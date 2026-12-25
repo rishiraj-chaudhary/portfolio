@@ -11,7 +11,7 @@ export function Skills() {
   const item = group.items.find((i) => i.name === pick) ?? group.items[0];
   return (
     <section id="expertise" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead title="Technical expertise" />
+      <SectionHead title="What I work with, and where" />
       <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
         <div role="group" aria-label="Skill categories" className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
           {skills.map((s) => (

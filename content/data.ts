@@ -94,6 +94,7 @@ export type Project = {
   problem: string; what: string; contribution: string;
   architecture: string[]; decisions: { title: string; body: string }[];
   numbers: { value: string; label: string }[]; limits: string[];
+  figure?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
@@ -173,6 +174,7 @@ export const projects: Project[] = [
       { value: "13", label: "unit tests" }, { value: "8", label: "hypotheses, H1–H8" },
     ],
     limits: ["Pilot models are far smaller than the planned setup.", "Synthetic results validate code, not hypotheses."],
+    figure: { src: "/trix-residuals.png", width: 2340, height: 660, alt: "Four heatmaps of TRIX-L residuals across eight prompt families and three models. Correct answers leave flat residuals; the confabulated answer Paris leaves large scattered residuals.", caption: "TRIX-L residuals from the PopQA pilot. Correct answers (left two) leave flat residuals; a consistent wrong answer (third) leaves a strong interaction signature." },
   },
 ];
 
