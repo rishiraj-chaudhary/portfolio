@@ -1,17 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { journey } from "@/content/data";
 import { Reveal, SectionHead } from "./Reveal";
 
 export function Journey() {
   const [i, setI] = useState(journey.length - 2);
+  const [dir, setDir] = useState(1);
   const track = useRef<HTMLUListElement>(null);
   const center = (k: number, smooth: boolean) => {
     const t = track.current; const el = t?.children[k] as HTMLElement | undefined;
     if (t && el) t.scrollTo({ left: el.offsetLeft - t.clientWidth / 2 + el.offsetWidth / 2, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
   };
-  const go = (n: number) => { const k = Math.max(0, Math.min(journey.length - 1, n)); setI(k); center(k, true); };
+  const go = (n: number) => { const k = Math.max(0, Math.min(journey.length - 1, n)); if (k === i) return; setDir(k > i ? 1 : -1); setI(k); center(k, true); };
   useEffect(() => center(i, false), []); // eslint-disable-line react-hooks/exhaustive-deps
   const s = journey[i];
   return (
@@ -30,10 +32,16 @@ export function Journey() {
             ))}
           </ul>
           <div className="mx-6 mt-4 grid gap-6 border-t hair pt-8 sm:mx-10 md:grid-cols-[1fr_auto] md:items-end" aria-live="polite">
-            <div key={i} className="max-w-2xl animate-[pop_.4s_ease]">
-              <h3 className="punch text-3xl sm:text-4xl">{s.title}</h3>
-              <p className="eyebrow mt-2">{s.year}, {s.tag}</p>
-              <p className="mt-3 text-lg text-text/75">{s.body}</p>
+            <div className="relative min-h-44 max-w-2xl overflow-hidden">
+              <AnimatePresence mode="popLayout" custom={dir} initial={false}>
+                <motion.div key={i} custom={dir}
+                  variants={{ enter: (d: number) => ({ opacity: 0, x: 48 * d }), center: { opacity: 1, x: 0 }, exit: (d: number) => ({ opacity: 0, x: -48 * d }) }}
+                  initial="enter" animate="center" exit="exit" transition={{ type: "spring", stiffness: 380, damping: 36 }}>
+                  <h3 className="punch text-3xl sm:text-4xl">{s.title}</h3>
+                  <p className="eyebrow mt-2">{s.year}, {s.tag}</p>
+                  <p className="mt-3 text-lg text-text/75">{s.body}</p>
+                </motion.div>
+              </AnimatePresence>
             </div>
             <div className="flex gap-2">
               <button onClick={() => go(i - 1)} disabled={i === 0} aria-label="Previous stop" className="grid size-11 place-items-center rounded-full border hair hover:border-accent hover:text-accent disabled:opacity-30"><ArrowLeft size={16} /></button>

@@ -27,7 +27,7 @@ Theme is set on `<html data-theme>`; dark is the default. An inline script in `a
 
 ## Components
 - Pill nav (`Nav.tsx`): fixed bottom, scroll-spy, Resume as the one filled item.
-- Hero (`Hero.tsx` + `ClaimGraph.tsx`): claim-graph canvas that reacts to the cursor, static under reduced motion.
+- Hero (`Hero.tsx` + `ActivityField.tsx`): the background is the real LeetCode submission calendar, one square per day (`content/activity.ts`). Squares fade in as a wave and light up under the cursor. Static under reduced motion and on touch.
 - Journey (`Journey.tsx`): ten stops, pins on a dashed line, one detail panel. Content in `content/data.ts`.
 - Project cards (`Projects.tsx`): tilted deck on desktop, straightens and lifts on hover. A native `<dialog>` holds the case study.
 - Other cards: rounded-3xl, 1px line border, no shadows except on the hovered project card.
@@ -37,6 +37,9 @@ Theme is set on `<html data-theme>`; dark is the default. An inline script in `a
 - Animate transform, opacity and colour only. Reveals run once.
 - The page-load curtain is CSS-only and about 1.2s in total.
 - `prefers-reduced-motion`: curtain hidden, graph static, confetti off, durations near zero.
+
+## Microinteractions
+Spring-based and interruptible: sliding tab and nav highlights (`layoutId`), count-up numbers, magnetic CTAs, mouse spotlight on cards (`.spot`), sun/moon icon morph, expanding icon links, direction-aware journey slide, animated topic sorting, drag-to-reorder project cards, case study that grows from the clicked card and reverses on close. All off or reduced under `prefers-reduced-motion`; hover-only effects are off on touch.
 
 ## Content
 All copy, projects, skills, journey, education and the LeetCode snapshot live in `content/data.ts`.

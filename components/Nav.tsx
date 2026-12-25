@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
+import { motion } from "motion/react";
 import { profile } from "@/content/data";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -28,7 +29,9 @@ export function Nav() {
         <ul className="flex items-center gap-0.5 rounded-full border hair bg-bg/75 p-1.5 backdrop-blur-xl">
           {links.map(([id, label]) => (
             <li key={id}><a href={`#${id}`} aria-current={cur === id ? "true" : undefined}
-              className={`block rounded-full px-3 py-2 text-[0.8rem] transition-colors sm:px-4 sm:text-sm ${cur === id ? "bg-surface2 text-text" : "text-muted hover:text-text"}`}>{label}</a></li>
+              className={`relative block rounded-full px-3 py-2 text-[0.8rem] transition-colors sm:px-4 sm:text-sm ${cur === id ? "text-text" : "text-muted hover:text-text"}`}>
+              {cur === id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-surface2" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+              <span className="relative">{label}</span></a></li>
           ))}
           <li><a href={profile.resume} download className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-2 text-[0.8rem] font-medium text-bg transition-transform hover:scale-[1.04] sm:px-4 sm:text-sm"><Download size={14} /><span className="hidden min-[430px]:inline">Resume</span></a></li>
         </ul>

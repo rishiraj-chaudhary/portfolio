@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/data";
+import { SpotlightLayer } from "@/components/SpotlightLayer";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const punch = Bricolage_Grotesque({ variable: "--font-punch", subsets: ["latin"] });
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="loader" aria-hidden="true">
           <div className="text-center"><div className="display mb-5 text-3xl italic">Rishiraj</div><div className="bar"><i /></div></div>
         </div>
+        <SpotlightLayer />
         {children}
       </body>
     </html>

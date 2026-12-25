@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { profile } from "@/content/data";
 import { Reveal } from "./Reveal";
+import { Magnetic } from "./Magnetic";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
 export function Contact() {
@@ -9,7 +10,7 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-6xl px-5 pb-32 pt-28 sm:px-8">
       <Reveal>
         <h2 id="contact-title" className="punch text-[clamp(2.6rem,8vw,6rem)] leading-[0.95]">Let&rsquo;s build something<br /><span className="display italic text-muted">worth evaluating.</span></h2>
-        <a href={`mailto:${profile.email}`} className="mt-10 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 font-medium text-bg transition-transform hover:-translate-y-0.5"><Mail size={18} />{profile.email}</a>
+        <div className="mt-10"><Magnetic><a href={`mailto:${profile.email}`} className="inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 font-medium text-bg"><Mail size={18} />{profile.email}</a></Magnetic></div>
       </Reveal>
       <Reveal delay={0.1} className="mt-16 max-w-xl">
         <a className={row} href={profile.linkedin} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><LinkedinIcon size={18} />LinkedIn</span><ArrowUpRight size={16} /></a>

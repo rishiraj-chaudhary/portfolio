@@ -16,13 +16,14 @@ export function Skills() {
         <div role="group" aria-label="Skill categories" className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
           {skills.map((s) => (
             <button key={s.id} aria-pressed={g === s.id} onClick={() => { setG(s.id); setPick(null); }}
-              className={`shrink-0 rounded-xl border px-4 py-3 text-left transition-colors ${g === s.id ? "border-accent/60 bg-surface2 text-text" : "hair text-muted hover:text-text"}`}>
-              <span className="block text-sm font-medium">{s.title}</span>
-              <span className="eyebrow">{s.items.length} skills</span>
+              className={`relative shrink-0 rounded-xl border px-4 py-3 text-left transition-colors ${g === s.id ? "border-accent/60 text-text" : "hair text-muted hover:text-text"}`}>
+              {g === s.id && <motion.span layoutId="skill-tab" className="absolute inset-0 rounded-xl bg-surface2" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+              <span className="relative block text-sm font-medium">{s.title}</span>
+              <span className="eyebrow relative">{s.items.length} skills</span>
             </button>
           ))}
         </div>
-        <div className="rounded-2xl border hair bg-surface p-6 sm:p-8">
+        <div className="spot rounded-2xl border hair bg-surface p-6 sm:p-8">
           <p className="eyebrow mb-6">{group.note || group.title}</p>
           <div className="flex flex-wrap gap-2.5">
             {group.items.map((i) => (
