@@ -13,7 +13,7 @@ const description =
   "Software engineer at NSUT building agent pipelines and the evaluation systems that keep them honest. Sprinklr intern; creator of VEIL, ZENOVA and TRIX.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-five-theta-96.vercel.app"),
   title, description,
   openGraph: { title, description, type: "website" },
   twitter: { card: "summary_large_image", title, description },
