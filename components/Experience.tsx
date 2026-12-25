@@ -1,14 +1,22 @@
-import { education, achievements, coursework, experience as x } from "@/content/data";
+import { education, achievements, coursework, experience as x, upcoming } from "@/content/data";
 import { Reveal, SectionHead } from "./Reveal";
+import { OrgLogo } from "./OrgLogo";
 
 export function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
       <SectionHead title="Experience and education" />
       <Reveal>
+        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-3xl border border-accent/40 bg-surface px-7 py-5 sm:px-10">
+          <OrgLogo org="godaddy" size={32} />
+          <div><p className="eyebrow">{upcoming.status}</p><p className="display text-2xl">{upcoming.org}</p></div>
+          <p className="text-accent sm:ml-auto">{upcoming.role}</p>
+        </div>
+      </Reveal>
+      <Reveal>
         <article className="rounded-3xl border hair bg-surface p-7 sm:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="eyebrow">{x.dates}</p><p className="eyebrow">{x.team}</p></div>
-          <h3 className="display mt-4 text-4xl sm:text-5xl">{x.org}</h3>
+          <h3 className="display mt-4 flex items-center gap-4 text-4xl sm:text-5xl"><OrgLogo org="sprinklr" size={44} />{x.org}</h3>
           <p className="mt-1 text-accent">{x.role}</p>
           <p className="mt-6 max-w-3xl text-lg text-text/80">{x.summary}</p>
           <ul className="mt-6 max-w-3xl space-y-3 text-text/75">{x.points.map((p) => <li key={p} className="flex gap-3"><span className="mt-3 h-px w-4 shrink-0 bg-accent" />{p}</li>)}</ul>

@@ -4,9 +4,10 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { journey } from "@/content/data";
 import { Reveal, SectionHead } from "./Reveal";
+import { OrgLogo } from "./OrgLogo";
 
 export function Journey() {
-  const [i, setI] = useState(journey.length - 2);
+  const [i, setI] = useState(journey.length - 1);
   const [dir, setDir] = useState(1);
   const track = useRef<HTMLUListElement>(null);
   const center = (k: number, smooth: boolean) => {
@@ -18,7 +19,7 @@ export function Journey() {
   const s = journey[i];
   return (
     <section id="journey" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead title="Ten stops, one direction." />
+      <SectionHead title="Eleven stops, one direction." />
       <Reveal>
         <div className="relative rounded-3xl border hair bg-surface py-10">
           <ul ref={track} className="relative flex snap-x snap-mandatory overflow-x-auto px-[calc(50%-4.5rem)] pb-4 pt-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Journey stops">
@@ -37,7 +38,7 @@ export function Journey() {
                 <motion.div key={i} custom={dir}
                   variants={{ enter: (d: number) => ({ opacity: 0, x: 48 * d }), center: { opacity: 1, x: 0 }, exit: (d: number) => ({ opacity: 0, x: -48 * d }) }}
                   initial="enter" animate="center" exit="exit" transition={{ type: "spring", stiffness: 380, damping: 36 }}>
-                  <h3 className="punch text-3xl sm:text-4xl">{s.title}</h3>
+                  <h3 className="punch flex items-center gap-3 text-3xl sm:text-4xl">{s.org && <OrgLogo org={s.org} size={32} className="shrink-0" />}{s.title}</h3>
                   <p className="eyebrow mt-2">{s.year}, {s.tag}</p>
                   <p className="mt-3 text-lg text-text/75">{s.body}</p>
                 </motion.div>

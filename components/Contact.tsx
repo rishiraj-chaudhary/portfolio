@@ -3,6 +3,7 @@ import { profile } from "@/content/data";
 import { Reveal } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 import { GithubIcon, LinkedinIcon } from "./Icons";
+import { OrgLogo } from "./OrgLogo";
 
 export function Contact() {
   const row = "group flex items-center justify-between gap-4 border-t hair py-5 transition-colors hover:text-accent";
@@ -15,7 +16,7 @@ export function Contact() {
       <Reveal delay={0.1} className="mt-16 max-w-xl">
         <a className={row} href={profile.linkedin} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><LinkedinIcon size={18} />LinkedIn</span><ArrowUpRight size={16} /></a>
         <a className={row} href={profile.github} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><GithubIcon size={18} />GitHub</span><ArrowUpRight size={16} /></a>
-        <a className={row} href={profile.leetcode} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><span className="grid size-[18px] place-items-center text-xs font-semibold">LC</span>LeetCode</span><ArrowUpRight size={16} /></a>
+        <a className={row} href={profile.leetcode} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><OrgLogo org="leetcode" size={18} />LeetCode</span><ArrowUpRight size={16} /></a>
         <a className={`${row} border-b`} href={profile.resume} download><span className="flex items-center gap-3"><Download size={18} />Resume (PDF)</span><ArrowUpRight size={16} /></a>
       </Reveal>
       <footer className="mt-24 flex flex-wrap justify-between gap-3 border-t hair pt-6 text-sm text-muted"><span>© 2026 {profile.fullName}</span><span>{profile.location}, built with Next.js</span></footer>

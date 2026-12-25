@@ -11,7 +11,7 @@ const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], w
 
 const title = `${profile.fullName}: Software engineer, agentic AI & backend`;
 const description =
-  "Software engineer at NSUT building agent pipelines and the evaluation systems that keep them honest. Sprinklr intern; creator of VEIL, ZENOVA and TRIX.";
+  "Software engineer at NSUT building agent pipelines and the evaluation systems that keep them honest. Incoming GoDaddy intern, former Sprinklr intern; creator of VEIL, ZENOVA and TRIX.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-five-theta-96.vercel.app"),

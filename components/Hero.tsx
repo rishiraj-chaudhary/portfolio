@@ -8,6 +8,7 @@ import { CountUp } from "./CountUp";
 import { ExpandLink } from "./ExpandLink";
 import { Magnetic } from "./Magnetic";
 import { GithubIcon, LinkedinIcon } from "./Icons";
+import { OrgLogo } from "./OrgLogo";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -21,6 +22,7 @@ export function Hero() {
           <motion.span {...t(0.2)} className="display block italic text-muted">{profile.headline[1]}</motion.span>
         </h1>
         <motion.p {...t(0.35)} className="mt-10 max-w-2xl text-lg leading-relaxed text-text/80">{profile.intro}</motion.p>
+        <motion.p {...t(0.4)} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted"><span className="flex items-center gap-2 text-text"><OrgLogo org="godaddy" size={18} />Joining GoDaddy as an intern</span><span className="flex items-center gap-2"><OrgLogo org="sprinklr" size={18} />Interned at Sprinklr, summer 2026</span></motion.p>
         <motion.div {...t(0.45)} className="mt-9 flex flex-wrap items-center gap-3">
           <Magnetic><a href="#projects" onClick={(e) => confetti(e.clientX, e.clientY)} className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg">View projects <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" /></a></Magnetic>
           <Magnetic><a href={profile.resume} download className="inline-flex items-center gap-2 rounded-full border hair px-6 py-3 text-sm transition-colors hover:border-accent hover:text-accent"><Download size={16} />Resume</a></Magnetic>

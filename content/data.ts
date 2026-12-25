@@ -17,9 +17,12 @@ export const profile = {
   about: [
     "I study Computer Science and AI at Netaji Subhas University of Technology, Delhi (CGPA 8.6). My work sits where backend engineering meets LLM systems: retrieval, tool-calling agents, queues, sockets, and the unglamorous part, deciding whether the output can be trusted.",
     "This summer I interned at Sprinklr in the IntuitionX AskAI+ team, building the evaluation harness for a production multi-agent system. My own projects follow the same instinct: VEIL traces every score back to a decision, ZENOVA gates an agent's write actions behind confirmation and a veto layer, and TRIX asks when a model's consistent answers are still wrong.",
-    "I also solve algorithm problems daily. 2,241 on LeetCode and a 216-day streak.",
+    "Next, I join GoDaddy as an intern. I also solve algorithm problems daily: 2,241 on LeetCode and a 216-day streak.",
   ],
 };
+
+// Stated by Rishiraj. Role title and dates are not published here until he supplies them.
+export const upcoming = { org: "GoDaddy", role: "Intern", status: "Upcoming" };
 
 export const stats = [
   { value: "2,241", label: "LeetCode problems solved" },
@@ -224,15 +227,16 @@ export const githubFallback = {
 };
 
 // Journey map: every stop is sourced from the resume or the Sprinklr report.
-export const journey = [
+export const journey: { year: string; title: string; body: string; tag: string; org?: "godaddy" | "sprinklr" | "leetcode" }[] = [
   { year: "2013", title: "Delhi Public School", body: "Eight years at DPS Greater Noida, finishing Class X with 93%.", tag: "School" },
   { year: "2021", title: "The Vivekanand School", body: "Class XII, CBSE: 94.5%.", tag: "School" },
   { year: "Dec 2022", title: "JEE Main", body: "CRL 2975, 99.75 percentile.", tag: "Exam" },
-  { year: "2023", title: "NSUT, Delhi", body: "Started B.Tech in Computer Science & AI. Also started solving on LeetCode this year.", tag: "University" },
+  { year: "2023", title: "NSUT, Delhi", body: "Started B.Tech in Computer Science & AI. Also started solving on LeetCode this year.", tag: "University", org: "leetcode" },
   { year: "Jan 2024", title: "Advanced DSA", body: "Advanced DSA certification, with the LeetCode streak well underway.", tag: "Certification" },
   { year: "Jan 2025", title: "Full-stack web development", body: "Full-stack development certification. Then the first real products: ZENOVA, then VEIL.", tag: "Certification" },
   { year: "Sep 2025", title: "Fintestico Hackathon", body: "First place among 5,000+ registered teams, hosted at NSUT.", tag: "Win" },
-  { year: "Jun 2026", title: "Sprinklr", body: "Product Engineering Intern in IntuitionX AskAI+. Built an 11-metric evaluation framework for a LangGraph multi-agent system.", tag: "Internship" },
+  { year: "Jun 2026", title: "Sprinklr", body: "Product Engineering Intern in IntuitionX AskAI+. Built an 11-metric evaluation framework for a LangGraph multi-agent system.", tag: "Internship", org: "sprinklr" },
   { year: "Sep 2026", title: "TRIX / RAMP", body: "BTP report on detecting consistent hallucinations, with a reference implementation and a real PopQA pilot.", tag: "Research" },
-  { year: "Dec 2026", title: "2,241 solved", body: "LeetCode count on 25 Dec 2026, with a 216-day streak.", tag: "Now" },
+  { year: "Dec 2026", title: "2,241 solved", body: "LeetCode count on 25 Dec 2026, with a 216-day streak.", tag: "Now", org: "leetcode" },
+  { year: "Next", title: "GoDaddy", body: "Joining GoDaddy as an intern.", tag: "Upcoming internship", org: "godaddy" },
 ];

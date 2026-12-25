@@ -3,6 +3,7 @@ import { leetcode as lc, profile } from "@/content/data";
 import { Reveal, SectionHead } from "./Reveal";
 import { CountUp } from "./CountUp";
 import { TopicList } from "./TopicList";
+import { OrgLogo } from "./OrgLogo";
 
 export function ProblemSolving() {
   const seg = [["Easy", lc.easy, "var(--muted)"], ["Medium", lc.medium, "var(--accent)"], ["Hard", lc.hard, "var(--text)"]] as const;
@@ -11,7 +12,7 @@ export function ProblemSolving() {
       <SectionHead title="Algorithms, daily" />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <Reveal><div className="spot h-full rounded-3xl border hair bg-surface p-7 sm:p-9">
-          <p className="eyebrow">LeetCode, @rishiraj617</p>
+          <p className="eyebrow flex items-center gap-2"><OrgLogo org="leetcode" size={18} />LeetCode, @rishiraj617</p>
           <p className="display mt-4 text-[5.5rem] leading-none sm:text-8xl"><CountUp value={lc.total.toLocaleString("en-US")} /></p>
           <p className="mt-2 text-muted">problems solved since {lc.since}</p>
           <div className="mt-8 flex h-2 overflow-hidden rounded-full bg-line" role="img" aria-label={`Easy ${lc.easy}, medium ${lc.medium}, hard ${lc.hard}`}>
