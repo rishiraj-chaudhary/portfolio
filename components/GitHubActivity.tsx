@@ -29,7 +29,7 @@ export async function GitHubActivity() {
   const shades = ["var(--accent)", "var(--text)", "#b8b4a8", "#6f6c64", "#46443f"];
   return (
     <section id="github" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead n="07" title="On GitHub" kicker="GitHub" />
+      <SectionHead title="On GitHub" />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         <Reveal><div className="h-full rounded-3xl border hair bg-surface p-7 sm:p-9">
           <p className="eyebrow">@rishiraj-chaudhary</p>
@@ -39,7 +39,7 @@ export async function GitHubActivity() {
             {langs.map(([k, v], i) => <div key={k} style={{ width: `${(v / total) * 100}%`, background: shades[i] }} />)}
           </div>
           <ul className="mt-4 space-y-1.5 text-sm">{langs.map(([k, v], i) => <li key={k} className="flex items-center gap-2"><i className="size-2 rounded-full" style={{ background: shades[i] }} /><span>{k}</span><span className="ml-auto font-mono text-xs text-muted">{Math.round((v / total) * 100)}%</span></li>)}</ul>
-          <p className="eyebrow mt-6 !text-[0.62rem]">By bytes of source, VEIL + ZENOVA + TRIX. TRIX's HTML is its generated report.</p>
+          <p className="eyebrow mt-6">By bytes of source, VEIL + ZENOVA + TRIX. TRIX&rsquo;s HTML is its generated report.</p>
         </div></Reveal>
         <Reveal delay={0.08}><div className="h-full rounded-3xl border hair p-7 sm:p-9">
           <p className="eyebrow mb-4">{d.live ? "Recently active" : "Featured repositories"}</p>

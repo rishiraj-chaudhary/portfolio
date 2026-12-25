@@ -12,10 +12,9 @@ export function Reveal({ children, delay = 0, className, as = "div" }: { childre
   );
 }
 
-export function SectionHead({ n, title, kicker }: { n: string; title: string; kicker?: string }) {
+export function SectionHead({ title }: { title: string }) {
   return (
-    <Reveal className="mb-14 grid gap-4 md:grid-cols-[8rem_1fr] md:items-baseline">
-      <span className="eyebrow">{n} / {kicker ?? title}</span>
+    <Reveal className="mb-12 max-w-4xl">
       <h2 className="punch text-4xl sm:text-5xl md:text-6xl">{title}</h2>
     </Reveal>
   );

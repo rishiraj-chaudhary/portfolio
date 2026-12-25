@@ -232,5 +232,5 @@ export const journey = [
   { year: "Sep 2025", title: "Fintestico Hackathon", body: "First place among 5,000+ registered teams, hosted at NSUT.", tag: "Win" },
   { year: "Jun 2026", title: "Sprinklr", body: "Product Engineering Intern in IntuitionX AskAI+. Built an 11-metric evaluation framework for a LangGraph multi-agent system.", tag: "Internship" },
   { year: "Sep 2026", title: "TRIX / RAMP", body: "BTP report on detecting consistent hallucinations, with a reference implementation and a real PopQA pilot.", tag: "Research" },
-  { year: "Dec 2026", title: "2,241 solved", body: "LeetCode count on 25 Dec 2026, with a 216-day streak. Next: a full-time engineering role.", tag: "Now" },
+  { year: "Dec 2026", title: "2,241 solved", body: "LeetCode count on 25 Dec 2026, with a 216-day streak.", tag: "Now" },
 ];

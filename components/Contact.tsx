@@ -6,10 +6,9 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 export function Contact() {
   const row = "group flex items-center justify-between gap-4 border-t hair py-5 transition-colors hover:text-accent";
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-8">
+    <section id="contact" className="mx-auto max-w-6xl px-5 pb-32 pt-28 sm:px-8">
       <Reveal>
-        <p className="eyebrow mb-6">08 / Contact</p>
-        <h2 className="punch text-[clamp(2.8rem,9vw,8rem)] leading-[0.95]">Let&rsquo;s build something<br /><span className="display italic text-muted">worth evaluating.</span></h2>
+        <h2 id="contact-title" className="punch text-[clamp(2.6rem,8vw,6rem)] leading-[0.95]">Let&rsquo;s build something<br /><span className="display italic text-muted">worth evaluating.</span></h2>
         <a href={`mailto:${profile.email}`} className="mt-10 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 font-medium text-bg transition-transform hover:-translate-y-0.5"><Mail size={18} />{profile.email}</a>
       </Reveal>
       <Reveal delay={0.1} className="mt-16 max-w-xl">

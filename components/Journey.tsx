@@ -16,7 +16,7 @@ export function Journey() {
   const s = journey[i];
   return (
     <section id="journey" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead n="02" title="Ten stops, one direction." kicker="Journey" />
+      <SectionHead title="Ten stops, one direction." />
       <Reveal>
         <div className="relative rounded-3xl border hair bg-surface py-10">
           <ul ref={track} className="relative flex snap-x snap-mandatory overflow-x-auto px-[calc(50%-4.5rem)] pb-4 pt-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Journey stops">

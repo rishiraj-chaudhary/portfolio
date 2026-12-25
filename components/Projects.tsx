@@ -10,7 +10,7 @@ function Preview({ p }: { p: Project }) {
   const rows = p.slug === "veil" ? ["claim", "embed", "match", "judge", "score"] : p.slug === "zenova" ? ["mood", "crisis?", "recommend", "resolve", "reflect"] : ["claim", "mutate", "probe", "fuse", "flag"];
   return (
     <div className="relative flex h-full min-h-56 flex-col justify-between overflow-hidden bg-surface2 p-6" aria-hidden="true">
-      <div className="eyebrow flex justify-between"><span>{p.slug}/pipeline</span><span className="text-accent">●</span></div>
+      <div className="flex items-center justify-between font-mono text-xs text-muted"><span>{p.slug}/pipeline</span><span className="size-1.5 rounded-full bg-accent" /></div>
       <ol className="space-y-2 font-mono text-xs">
         {rows.map((r, i) => (
           <li key={r} className="flex items-center gap-3 transition-all duration-500 group-hover:translate-x-2" style={{ transitionDelay: `${i * 50}ms` }}>
@@ -54,7 +54,7 @@ function CaseStudy({ p, onClose, dlg }: { p: Project; onClose: () => void; dlg: 
         <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">Stack</h4>
           <div className="flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className="rounded-full border hair px-3 py-1 font-mono text-xs text-text/80">{s}</span>)}</div></section>
         <section className="grid gap-3 md:grid-cols-[10rem_1fr]"><h4 className="eyebrow pt-1">Known limits</h4>
-          <ul className="space-y-1 text-text/70">{p.limits.map((l) => <li key={l}>— {l}</li>)}</ul></section>
+          <ul className="space-y-2 text-text/70">{p.limits.map((l) => <li key={l} className="flex gap-3"><span className="mt-2.5 h-px w-4 shrink-0 bg-muted" />{l}</li>)}</ul></section>
       </div>
     </dialog>
   );
@@ -67,15 +67,15 @@ export function Projects() {
   const tilt = ["lg:-rotate-2 lg:translate-y-3", "", "lg:rotate-2 lg:translate-y-3"];
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead n="04" title="Things I built. Pick a card." kicker="Projects" />
+      <SectionHead title="Things I built. Pick a card." />
       <ul className="grid gap-6 lg:grid-cols-3 lg:gap-5 lg:pt-4">
         {projects.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.08}>
-            <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border hair bg-surface transition-all duration-500 hover:-translate-y-3 hover:rotate-0 hover:border-accent/60 hover:shadow-2xl hover:shadow-black/30 ${tilt[i]}`}>
+            <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border hair bg-surface transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(.23,1,.32,1)] hover:-translate-y-3 hover:rotate-0 hover:border-accent/60 hover:shadow-2xl hover:shadow-black/30 ${tilt[i]}`}>
               <Preview p={p} />
               <div className="flex flex-1 flex-col gap-4 p-6">
-                <div className="flex items-baseline justify-between gap-3"><span className="eyebrow truncate">{p.tag}</span><span className="eyebrow shrink-0">{p.year}</span></div>
                 <h3 className="punch text-4xl">{p.name}</h3>
+                <p className="eyebrow -mt-2">{p.tag} · {p.year}</p>
                 <p className="text-sm leading-relaxed text-text/75">{p.oneLiner}</p>
                 <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">{p.stack.slice(0, 4).map((s) => <li key={s} className="rounded-full border hair px-2.5 py-0.5 font-mono text-[0.68rem] text-muted">{s}</li>)}</ul>
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">

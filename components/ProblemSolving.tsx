@@ -7,7 +7,7 @@ export function ProblemSolving() {
   const seg = [["Easy", lc.easy, "var(--muted)"], ["Medium", lc.medium, "var(--accent)"], ["Hard", lc.hard, "var(--text)"]] as const;
   return (
     <section id="problem-solving" className="mx-auto max-w-6xl px-5 py-28 sm:px-8">
-      <SectionHead n="06" title="Problem solving" />
+      <SectionHead title="Problem solving" />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <Reveal><div className="h-full rounded-3xl border hair bg-surface p-7 sm:p-9">
           <p className="eyebrow">LeetCode · @rishiraj617</p>
@@ -23,7 +23,7 @@ export function ProblemSolving() {
             <div><dt className="text-muted">Active days</dt><dd className="display text-2xl">{lc.activeDays}</dd></div>
           </dl>
           <a href={profile.leetcode} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm text-muted hover:text-accent">View profile <ArrowUpRight size={14} /></a>
-          <p className="eyebrow mt-4 !text-[0.62rem]">Snapshot {lc.asOf} · no contest rating on this account</p>
+          <p className="eyebrow mt-4">Snapshot {lc.asOf} · no contest rating on this account</p>
         </div></Reveal>
         <Reveal delay={0.08}><div className="h-full rounded-3xl border hair p-7 sm:p-9">
           <p className="eyebrow mb-6">Problems solved by topic</p>
