@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { projects, type Project } from "@/content/data";
 import { SectionHead } from "./Reveal";
 import { GithubIcon } from "./Icons";
+import { track } from "@/lib/analytics";
 
 function Preview({ p }: { p: Project }) {
   // Abstract per-project preview drawn from the real architecture, not a fake screenshot.
@@ -91,6 +92,7 @@ export function Projects() {
   // The case study grows out of the card you clicked, and shrinks back into it. Reversible mid-flight.
   const show = (p: Project, card: HTMLElement | null) => {
     origin.current = card?.getBoundingClientRect() ?? null;
+    track("project_open", { project: p.name });
     setOpen(p);
     requestAnimationFrame(() => {
       const d = dlg.current; if (!d) return;

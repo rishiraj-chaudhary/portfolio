@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/f
 import "./globals.css";
 import { profile } from "@/content/data";
 import { SpotlightLayer } from "@/components/SpotlightLayer";
+import { Analytics } from "@/components/Analytics";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const punch = Bricolage_Grotesque({ variable: "--font-punch", subsets: ["latin"] });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <SpotlightLayer />
         {children}
+        <Analytics />
       </body>
     </html>
   );
