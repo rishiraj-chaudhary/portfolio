@@ -1,5 +1,5 @@
 // Google Tag Manager container for this site. The GA4 tag itself is configured inside GTM.
-export const GTM_ID = "GTM-PSPPJT9X";
+export const GTM_ID = "GTM-5KMPGRN7";
 export const CONSENT_KEY = "analytics-consent";
 
 type DL = Record<string, unknown>;
